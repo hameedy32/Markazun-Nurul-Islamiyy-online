@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markazun Nurul Islamiyy | International Islamic School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #064e3b;      
+            --primary-light: #0f766e;
+            --accent: #d97706;       
+            --accent-light: #f59e0b; 
+            --text-dark: #1f2937;    
+            --text-light: #4b5563;   
+            --bg-light: #fcfbf7;     
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        #islamic-animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #022c22 100%);
+            overflow: hidden;
+        }
+
+        #animation-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            opacity: 0.35;
+        }
+
+        h1, h2, h3, .motto {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 60%;
+            border: .px solid var(--accent);
+        }
+
+        .brand-text h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-text p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            background: transparent;
+            color: var(--white);
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #f3f4f6;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            font-weight: 300;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .motto-box {
+            display: inline-block;
+            border-top: 1px solid var(--accent);
+            border-bottom: 1px solid var(--accent);
+            padding: 0.5rem 2rem;
+            margin-bottom: 2.5rem;
+            background-color: rgba(6, 78, 59, 0.4);
+        }
+
+        .motto {
+            font-style: italic;
+            color: var(--accent-light);
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.8rem 2.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+        }
+
+        .cta-btn:hover {
+            background-color: #b45309;
+            transform: translateY(-1px);
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 0.5rem auto 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .vision-mission {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .vm-block h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .vm-block p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .vm-block:first-child {
+            margin-bottom: 2rem;
+        }
+
+        .course-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .course-list, .course-meta {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .course-list h3, .course-meta h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .icon-check {
+            color: #059669;
+            font-weight: bold;
+        }
+
+        .icon-bullet {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .bonus-box {
+            margin-top: 1.5rem;
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .bonus-box h4 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .director-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .message-bubble {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .message-bubble blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .profiles-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .profile-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-top: 3px solid var(--accent);
+        }
+
+        .profile-card h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .profile-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0.2rem 0;
+        }
+
+        .profile-card a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 220px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            background-color: rgba(2, 44, 34, 0.98);
+            color: var(--white);
+            padding: 4rem 0 2rem 0;
+            margin-top: 4rem;
+            border-top: 2px solid var(--accent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo-area h3 {
+            font-size: 1.4rem;
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #d1d5db;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .btn-facebook { background-color: #1877f2; color: white; }
+        .btn-whatsapp { background-color: #25d366; color: white; }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #064e3b;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 968px) {
+            .about-grid, .course-wrapper, .director-container, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h2 { font-size: 2.2rem; }
+            .nav-container { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="islamic-animation-container">
+        <canvas id="animation-canvas"></canvas>
+    </div>
+
+    <header>
+        <div class="nav-container container">
+            <div class="brand">
+                <img src="logo.jpg" alt="Markazun Nurul Islamiyy Logo" class="logo">
+                <div class="brand-text">
+                    <h1>MARKAZUN NURUL ISLAMIYY</h1>
+                    <p>International Schools for Qur'an, Arabic and Islamic Studies</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#director">Message</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>MARKAZUN NURUL ISLAMIYY</h2>
+            <p>International Schools for Qur'an, Arabic and Islamic Studies</p>
+            <div class="motto-box">
+                <div class="motto">"Sincerity to Allah is the success"</div>
+            </div>
+            <div>
+                <a href="https://wa.link/3cpujg" target="_blank" class="cta-btn">Book Free Trial / Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title">Welcome to Our Digital Madrasah</h2>
+        <div class="about-grid glass-card">
+            <div class="about-text">
+                <p><strong>MARKAZUN NURUL ISLAMIYY International Schools for Qur'an, Arabic and Islamic Studies</strong> is a dedicated digital platform designed to make authentic Qur'an recitation, memorization, Arabic fluency, and Islamic education accessible to students worldwide, regardless of their geographical location or busy schedules.</p>
+                <p>By transitioning traditional madrasah learning and rigorous Qur'anic training into a well-structured online format, the school removes physical barriers, allowing students to seamlessly balance their spiritual journey from accurate recitation to complete Hifz (memorization) with their academic or professional lives.</p>
+            </div>
+            <div class="vision-mission">
+                <div class="vm-block">
+                    <h3>Our Vision</h3>
+                    <p>To be a premier global digital institute for authentic Islamic education, leveraging modern technology to raise bilingual leaders who excel in Qur'an recitation, memorization, Arabic fluency, and classical Islamic sciences.</p>
+                </div>
+                <div class="vm-block">
+                    <h3>Our Mission</h3>
+                    <p>To provide a structured, highly accessible online curriculum that fits the schedules of global learners, blending traditional scholarship with digital innovation to master the Holy Qur'an, fluent Arabic communication, and foundational Islamic subjects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Our History</h2>
+        <div class="history-card glass-card">
+            <p>Built on a legacy of classical years scholarship, Markazun Nurul Islamiyy International Schools evolved from a traditional academic foundation into a borderless digital campus. The institution pioneered a structured online platform to overcome geographical barriers, successfully guiding global learners through formal academic levels in Qur'an recitation, systematic memorization, Arabic grammar, and Islamic jurisprudence without compromising theological rigor.</p>
+        </div>
+    </section>
+    
+    <section id="courses" class="container">
+        <h2 class="section-title">Academic Programs</h2>
+        <div class="course-wrapper glass-card" style="background: rgba(255,255,255,0.9); padding: 2rem;">
+            <div class="course-list">
+                <h3>Courses Offered</h3>
+                <div class="list-item"><span class="icon-check">✓</span> Quran Memorization</div>
+                <div class="list-item"><span class="icon-check">✓</span> Quran Recitation</div>
+                <div class="list-item"><span class="icon-check">✓</span> Arabic Language</div>
+                <div class="list-item"><span class="icon-check">✓</span> Islamic Studies</div>
+                <div class="list-item"><span class="icon-check">✓</span> Tajweed</div>
+                
+                <div class="bonus-box">
+                    <h4>Program Bonuses</h4>
+                    <p class="list-item" style="font-size:0.95rem; margin-bottom:0.5rem;"><span class="icon-bullet">•</span> Completion Certificate</p>
+                    <p class="list-item" style="font-size:0.95rem; margin-bottom:0;"><span class="icon-bullet">•</span> Memorization Certificate from Certified Scholars</p>
+                </div>
+            </div>
+            
+            <div class="course-meta">
+                <h3>Admission &amp; Access</h3>
+                <div class="list-item"><span class="icon-bullet">•</span> Free trials / demo class available</div>
+                <div class="list-item"><span class="icon-bullet">•</span> Open for any child from 3 years above &amp; adults</div>
+                
+                <h3 style="margin-top: 2rem;">Requirements &amp; Plans</h3>
+                <p><strong>Target Audience:</strong> From 3 years above child/adults both male/female anywhere in the world, īnsha'Allah.</p>
+                <p style="margin-top: 1rem;"><strong>Payment Framework:</strong> The mode of payment is structured monthly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="director" class="container">
+        <h2 class="section-title">Leadership Desk</h2>
+        <div class="director-container glass-card" style="background: rgba(240, 253, 244, 0.96);">
+            <div class="message-bubble">
+                <blockquote style="font-size: 1.15rem; line-height: 1.7;">
+                    "Balancing your career with the rigorous path of Qur'an memorization and Islamic studies is a massive challenge. There will be days when your schedule leaves you exhausted and the journey feels overwhelming. But remember: every single letter you recite and every verse you struggle to memorize elevates your status in this life and the Next. Renew your intention and push through the difficult days. You have the capability to excel in both your worldly profession and your spiritual calling. Stay consistent, stay dedicated, and let the Qur'an be your ultimate strength."
+                </blockquote>
+                <p style="margin-top:1rem;"><strong>Ustaz Muhammad Tassiu</strong> — <small>Director</small></p>
+            </div>
+            
+            <div class="profiles-sidebar">
+                <div class="profile-card">
+                    <h4>Ustaz Muhammad Tassiu</h4>
+                    <p><em>Director</em></p>
+                    <p><a href="mailto:tasiumuhammaduthman@gmail.com">tasiumuhammaduthman@gmail.com</a></p>
+                </div>
+                <div class="profile-card">
+                    <h4>Yusuf Abdulhameed Najeeb</h4>
+                    <p><em>Assistant Director</em></p>
+                    <p><a href="mailto:abdulhameedy33@gmail.com">abdulhameedy33@gmail.com</a></p>
+                    <p>Tel: +2348135434710</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="container">
+        <h2 class="section-title">Our Campus Gallery</h2>
+        <div class="gallery-grid glass-card" style="padding: 2rem;">
+            <div class="gallery-item"><img src="gallery1.jpg" alt="Students learning Quran online"></div>
+            <div class="gallery-item"><img src="gallery2.jpg" alt="Arabic language classical study text"></div>
+            <div class="gallery-item"><img src="gallery3.jpg" alt="Tajweed online classroom platform"></div>
+            <div class="gallery-item"><img src="gallery4.jpg" alt="Islamic certificates recognition"></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container footer-grid">
+            <div class="footer-logo-area">
+                <h3>MARKAZUN NURUL ISLAMIYY</h3>
+                <p style="color: #d1d5db; font-size: 0.9rem;">Bridging traditional Islamic scholarship with international digital infrastructure to build elite bilingual leaders.</p>
+            </div>
+            <div class="footer-links">
+                <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Quick Access</h4>
+                <ul>
+                    <li><a href="#about">About Our Mission</a></li>
+                    <li><a href="#courses">Academic Courses</a></li>
+                    <li><a href="#director">Leadership Desk</a></li>
+                </ul>
+            </div>
+            <div class="contact-info">
+                <h4 style="margin-bottom: 1rem; color: var(--accent-light);">Contact Information</h4>
+                <p><strong>Address:</strong> Utakwo 900108, Ankuru, Wuye, Abuja District, FCT, Nigeria</p>
+                <p><strong>Phone:</strong> +2348135434710</p>
+                <p><strong>Email:</strong> abdulhameedy33@gmail.com</p>
+                <div class="social-buttons">
+                    <a href="https://www.facebook.com/share/p/18mBk6QL75/" target="_blank" class="social-btn btn-facebook">Facebook Page</a>
+                    <a href="https://wa.link/3cpujg" target="_blank" class="social-btn btn-whatsapp">WhatsApp Chat</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MARKAZUN NURUL ISLAMIYY. All rights reserved. Sincerity to Allah is the success.</p>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('animation-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const numberOfParticles = 45;
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        setCanvasSize();
+        window.addEventListener('resize', setCanvasSize);
+
+        class IslamicStarParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 12 + 6; 
+                this.speedX = Math.random() * 0.3 - 0.15;
+                this.speedY = Math.random() * 0.3 - 0.15;
+                this.angle = Math.random() * Math.PI;
+                this.rotationSpeed = Math.random() * 0.01 - 0.005;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.angle += this.rotationSpeed;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
+                if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle);
+                ctx.beginPath();
+                
+                for (let i = 0; i < 8; i++) {
+                    ctx.rotate(Math.PI / 4);
+                    ctx.lineTo(0, 0 - this.size);
+                    ctx.lineTo(0 + (this.size / 3), 0 - (this.size / 3));
+                }
+                
+                ctx.closePath();
+                ctx.fillStyle = `rgba(217, 119, 6, ${this.opacity})`;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new IslamicStarParticle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let i = 0; i < particlesArray.length; i++) {
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x;
+                    const dy = particlesArray[i].y - particlesArray[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 180) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(245, 158, 11, ${0.12 * (1 - distance/180)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+                        ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+                        ctx.stroke();
+                        ctx.closePath();
+                    }
+                }
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+    </script>
+</body>
+</html>
